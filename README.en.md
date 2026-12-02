@@ -9,6 +9,8 @@ AI Daily Radar is a reusable two-lane AI intelligence workflow for ChatGPT, Clau
 
 The reference schedule is 08:00 and 08:10 in `Asia/Shanghai`. Both tasks can run independently. A downstream agent may synthesize them only after each lane has completed its own coverage checks.
 
+In the author's current configuration, each completed report may also propose a small set of **Blog research candidates**. It does not write to the Blog repository automatically. The user must decide whether to update an existing research card or create a new topic. Other users may select their own research repository and choose whether to enable this step.
+
 ## Quick start
 
 For an AI agent:
