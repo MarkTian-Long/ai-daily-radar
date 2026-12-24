@@ -1,5 +1,7 @@
 # Origin and cleanup notes
 
+This page describes the original 2026-09-21 setup. See [the current schedule](../automations/chatgpt.yaml) for the combined briefing introduced in version 0.3.0.
+
 This repository was extracted on 2026-09-21 from two active daily ChatGPT automation workflows:
 
 - `Follow Builders 日报` — daily at 08:00, Asia/Shanghai.

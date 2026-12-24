@@ -1,54 +1,15 @@
-# Quick Start
+# 配置一份早报
 
-## 方式一：ChatGPT Automations
+1. 在能读 GitHub 和检索网页的客户端打开本仓库，读取 [AGENTS.md](../AGENTS.md) 与 [manifest.yaml](../manifest.yaml)。
+2. 选择 `combined-daily`，把[合报入口](../prompts/combined-daily.zh-CN.md)及其引用的两份来源规则交给同一次执行。没有仓库读取能力时，需同时提供三份提示词和[来源约定](source-contracts.md)。
+3. 设置每天 08:10（Asia/Shanghai），按所在地下一次执行日期调整示例中的 DTSTART。十分钟用作日刊刷新缓冲，实际期号仍要核实。选题功能需要显式指定自己的研究库或提出选题要求。
+4. 从旧版迁移时，先修改一条日报并确认时区和预定时间，再暂停另一条，保留历史。若需分别出报，则关闭合报并选用单源模板。
 
-创建两条独立定时任务：
+[调度示例](../automations/chatgpt.yaml) 的 `automations` 仅含合报。独立的 [每日认知拓展](../prompts/daily-learning.zh-CN.md) 可选 08:30，不会等待早报。单源模板列在 `standalone_alternatives` 中，避免重复部署。
 
-1. **Follow Builders 日报**
-   - 时间：每天 08:00
-   - 时区：Asia/Shanghai
-   - Prompt：`prompts/follow-builders-daily.zh-CN.md`
+## 第一次检查
 
-2. **AIHOT 每日情报**
-   - 时间：每天 08:10
-   - 时区：Asia/Shanghai
-   - Prompt：`prompts/aihot-daily.zh-CN.md`
-
-08:10 的错峰是有意的：AIHOT 官方日报在北京时间 08:00 发布，留出短暂缓冲后再执行查漏和汇总更合理。它不是协议要求，用户可自行修改。
-
-## 方式二：Claude Code / Codex / 其他 Agent
-
-把本仓库 clone 到本地后告诉 Agent：
-
-> Read `AGENTS.md` and `manifest.yaml`, then run `follow-builders-daily`.
-
-或：
-
-> Read `AGENTS.md` and `manifest.yaml`, then run `aihot-daily`.
-
-如果平台支持 Agent Skills，可让它加载根目录 `SKILL.md`。
-
-## 方式三：只复制 Prompt
-
-不想 clone 仓库时，直接复制对应 `prompts/*.md` 即可。仍建议在每次运行前检查上游，因为两个上游都可能调整数据结构与规则。
-
-## 可选：Blog 研究待办候选
-
-两条日报均可在原有正文与趋势总结之后增加 0–5 项「Blog 待办候选（待你确认）」。作者当前参考配置使用 `MarkTian-Long/marktian-long.github.io`；其他使用者须明确换成自己的 Blog 研究库。候选必须对照已有研究卡与已发布文章，避免重复选题。**定时任务只提出建议，不自动修改 Blog 待办、正文或排期**；后续必须等用户明确确认。
-
-## 参数化建议
-
-可以调整：
-
-- `timezone`
-- `schedule time`
-- 输出语言
-- 最终摘要长度
-- 是否把两条日报再合并成一个 cross-source synthesis
-
-不建议随意修改：
-
-- 完整性判定条件
-- cursor 原样回传规则
-- “无数据”和“无新增”的区分
-- 关键事实回源核验要求
+- 仅一份中文早报，重点不超过三条。两个来源转述同一公告，正文只讲一次。
+- AIHOT 分页断裂时不能标 A。缺失来源明确写出，数据不足不等同于零候选。
+- 已启用选题时检查同一索引中的编号跨来源连续、P0 不超过两条、P1 不超过三条。试跑不占用正式期号。
+- 启用学习时检查只有一个原理、三个可判定问题，并确认答题记录留在当前授权范围。

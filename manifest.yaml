@@ -1,13 +1,54 @@
 schema_version: 1
-release_version: 0.2.0
+release_version: 0.3.0
 project:
   name: ai-daily-radar
   language_default: zh-CN
   purpose: "Reusable two-source AI intelligence digests with explicit freshness and coverage auditing."
   redistribution_policy: "Do not mirror upstream content; link to original/upstream sources."
 
+default_task: combined-daily
 tasks:
+  - id: combined-daily
+    name: AI 早报｜Follow Builders × AIHOT
+    prompt: prompts/combined-daily.zh-CN.md
+    schedule:
+      timezone: Asia/Shanghai
+      local_time: "08:10"
+      cadence: daily
+      timing_mode: exact
+    inputs:
+      - follow-builders-daily
+      - aihot-daily
+    output:
+      language: zh-CN
+      delivery: in-chat
+      max_characters_excluding_urls: 800
+      max_highlights: 3
+      candidates: {p0_max: 2, p1_max: 3, total_max: 5}
+    guarantees:
+      - independent_source_checks
+      - one_delivery
+      - advice_only
+      - original_source_verification_for_critical_claims
+  - id: daily-learning
+    name: 每日认知拓展
+    optional: true
+    prompt: prompts/daily-learning.zh-CN.md
+    schedule:
+      timezone: Asia/Shanghai
+      local_time: "08:30"
+      cadence: daily
+      timing_mode: exact
+    output:
+      language: zh-CN
+      delivery: in-chat
+      principles: 1
+      closed_questions: 3
+
+# Standalone alternatives. In combined mode only their collection rules run.
   - id: follow-builders-daily
+    optional: true
+    standalone_only: true
     name: Follow Builders 日报
     prompt: prompts/follow-builders-daily.zh-CN.md
     schedule:
@@ -26,10 +67,12 @@ tasks:
       - distinguish_no_content_from_stale_feed
       - cross_day_dedup
       - podcast_two_day_zero_fallback
-      - blog_candidates_only_after_report
+      - optional_blog_index_once
       - blog_writes_require_explicit_user_confirmation
 
   - id: aihot-daily
+    optional: true
+    standalone_only: true
     name: AIHOT 每日情报
     prompt: prompts/aihot-daily.zh-CN.md
     schedule:
@@ -52,9 +95,5 @@ tasks:
       - event_level_dedup
       - original_source_verification_for_critical_claims
       - markdown_emphasis_validation
-      - blog_candidates_only_after_report
+      - optional_blog_index_once
       - blog_writes_require_explicit_user_confirmation
-
-# The author's reference setup uses MarkTian-Long/marktian-long.github.io.
-# Reusers may configure their own Blog target. Candidates are advisory only;
-# no automated Blog writes without explicit follow-up user approval.

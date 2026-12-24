@@ -1,19 +1,14 @@
 ---
 name: ai-daily-radar
-description: Two-source AI intelligence workflow using Follow Builders and AIHOT. Use for daily AI digests, builder updates, broad AI news coverage, freshness auditing, event-level deduplication, and source-aware trend summaries.
+description: Verify Follow Builders and AIHOT independently, then deliver one compact AI briefing. Also supports explicit single-source requests and an independent daily learning exercise.
 ---
 
 # AI Daily Radar
 
-Use this repository as a routing skill, not as a replacement for either upstream service.
+Read [AGENTS.md](AGENTS.md) and [manifest.yaml](manifest.yaml) at one revision. Load the selected prompt in full.
 
-## When invoked
+- Default to [combined-daily](prompts/combined-daily.zh-CN.md). Check both sources with their respective protocols. Do not dispatch two tasks or print two reports.
+- For explicit single-source requests, choose [follow-builders-daily](prompts/follow-builders-daily.zh-CN.md) or [aihot-daily](prompts/aihot-daily.zh-CN.md).
+- For a learning exercise, use [daily-learning](prompts/daily-learning.zh-CN.md) independently. Do not require the news feed or share learning records.
 
-1. Read `manifest.yaml`.
-2. If the user asks for builder/researcher/founder activity, run `follow-builders-daily`.
-3. If the user asks for broad AI news coverage or a 24-hour AI digest, run `aihot-daily`.
-4. If the user asks for the full radar, run both independently, preserve each task's coverage boundary, then optionally produce a short cross-source synthesis after both reports.
-
-Do not merge raw source pools before each task has independently completed its own freshness and coverage checks.
-
-For execution rules, read the full prompt file referenced by the selected task in `manifest.yaml`.
+Only return the requested result in chat. Do not create a schedule or write to a research repository during a run.

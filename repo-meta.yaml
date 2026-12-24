@@ -1,6 +1,6 @@
 name: ai-daily-radar
 visibility: public
-description: "Reusable AI intelligence digests for ChatGPT/agents: Follow Builders + AIHOT with freshness checks, coverage auditing and event-level deduplication."
+description: "One compact AI briefing with separate Follow Builders and AIHOT checks, an optional research index and an independent learning exercise."
 homepage: ""
 topics:
   - ai

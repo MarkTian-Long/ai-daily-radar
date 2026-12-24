@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-24
+
+- Default to one 08:10 briefing with independent source verification, at most three highlights and one optional research index (two P0 and three P1 at most).
+- Retain standalone tasks as alternatives. Separate the optional 08:30 lesson from news delivery.
+- Document migration, failed-source behavior, trial identifiers and private history boundaries.
+
 ## 0.2.0 — 2026-11-06
 
 - Synced the reusable Follow Builders and AIHOT prompts with their current ChatGPT daily-task rules; preserved separate data sources and coverage boundaries.

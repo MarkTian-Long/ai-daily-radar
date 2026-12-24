@@ -8,14 +8,18 @@
 - Skill router: ./SKILL.md
 
 ## Tasks
+- combined-daily (default, 08:10) -> ./prompts/combined-daily.zh-CN.md
+- daily-learning (optional, 08:30) -> ./prompts/daily-learning.zh-CN.md
+
+## Standalone alternatives
 - follow-builders-daily -> ./prompts/follow-builders-daily.zh-CN.md
 - aihot-daily -> ./prompts/aihot-daily.zh-CN.md
 
 ## Execution order
 1. Read AGENTS.md and manifest.yaml.
-2. Select one task unless the user explicitly requests both.
+2. Default to combined-daily for news. Learning is a separate opt-in.
 3. Read the selected prompt in full.
-4. Check ./docs/source-contracts.md and the current upstream contract.
+4. For the combined report read both standalone source protocols without their output sections. For news, check ./docs/source-contracts.md and the current upstream contract.
 5. Execute the task while preserving freshness, pagination, deduplication, and coverage rules.
 
 ## Important scope rule

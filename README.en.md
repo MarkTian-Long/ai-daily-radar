@@ -7,9 +7,9 @@ AI Daily Radar is a reusable two-lane AI intelligence workflow for ChatGPT, Clau
 - **Follow Builders Daily** — high-signal updates from people building AI products, research, and infrastructure, plus tracked podcasts and official blogs.
 - **AIHOT Daily** — broader public AI-news coverage with explicit freshness checks, cursor-chain auditing, event-level deduplication, and coverage grades.
 
-The reference schedule is 08:00 and 08:10 in `Asia/Shanghai`. Both tasks can run independently. A downstream agent may synthesize them only after each lane has completed its own coverage checks.
+The default briefing runs at **08:10 Asia/Shanghai**. It verifies each source independently and delivers one Chinese digest with a lead, up to three highlights, an optional research index and one coverage line. The usual length is 500–700 characters, capped at 800 excluding link destinations. Index up to two P0 and three P1 questions with one shared sequence. Research suggestions require user confirmation before any later write.
 
-In the author's current configuration, each completed report may also propose a small set of **Blog research candidates**. It does not write to the Blog repository automatically. The user must decide whether to update an existing research card or create a new topic. Other users may select their own research repository and choose whether to enable this step.
+An independent learning exercise at 08:30 is optional. Keep the old single-source schedules disabled when using the combined report. Repository examples do not change live schedules.
 
 ## Quick start
 
@@ -18,10 +18,15 @@ For an AI agent:
 1. Read `AGENTS.md`.
 2. Read `manifest.yaml`.
 3. Select one task and read its prompt in `prompts/` in full.
-4. Check the current upstream contract before execution.
+4. For news, check the upstream contract and read each applicable source protocol.
 5. Run the task without weakening its freshness/completeness rules.
 
 Task mapping:
+
+- `combined-daily` (default) → `prompts/combined-daily.zh-CN.md` plus the two source protocols
+- `daily-learning` (opt-in, independent) → `prompts/daily-learning.zh-CN.md`
+
+Standalone alternatives:
 
 - `follow-builders-daily` → `prompts/follow-builders-daily.zh-CN.md`
 - `aihot-daily` → `prompts/aihot-daily.zh-CN.md`
