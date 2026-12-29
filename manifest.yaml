@@ -1,5 +1,5 @@
 schema_version: 1
-release_version: 1.0.0
+release_version: 1.1.0
 project:
   name: ai-daily-radar
   language_default: zh-CN
@@ -22,8 +22,10 @@ tasks:
     registry: sources/registry.yaml
     source_contracts: docs/source-contracts.md
     verification: policies/verification.zh-CN.md
+    selection_review: policies/selection-review.zh-CN.md
     source_review: evaluations/source-review.zh-CN.md
     replay: evaluations/replay.zh-CN.md
+    offline_check: evaluations/check_review.py
     output:
       language: zh-CN
       delivery: in-chat
@@ -37,6 +39,7 @@ tasks:
     guarantees:
       - independent_source_checks
       - distinguish_discovery_from_independent_evidence
+      - review_rejected_and_merged_items_before_delivery
       - partial_coverage_disclosure
       - one_delivery
       - advice_only

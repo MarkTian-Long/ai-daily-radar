@@ -24,7 +24,7 @@ For an AI agent:
 
 Task mapping:
 
-- `combined-daily` (default) → `prompts/combined-daily.zh-CN.md` plus both primary protocols, registry, verification policy and daily observation guidance
+- `combined-daily` (default) → `prompts/combined-daily.zh-CN.md` plus both primary protocols, registry, verification policy, selection review and daily observation guidance
 - `daily-learning` (opt-in, independent) → `prompts/daily-learning.zh-CN.md`
 
 Standalone alternatives:
@@ -53,6 +53,7 @@ For AIHOT, grade **A** means the queried public pool/window was paginated to com
 - `prompts/` — reusable task prompts
 - `sources/registry.yaml` — discovery endpoints and edition checks
 - `policies/verification.zh-CN.md` — evidence, deduplication and missed stories
+- `policies/selection-review.zh-CN.md` — second pass over omitted and merged items, material corrections and final counts
 - `evaluations/` — replay cases, weekly sampling and a first review after 30 days
 - `automations/chatgpt.yaml` — reference scheduler configuration
 - `docs/` — architecture, quick start, source contracts, and origin notes

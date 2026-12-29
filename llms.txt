@@ -19,7 +19,7 @@
 1. Read AGENTS.md and manifest.yaml.
 2. Default to combined-daily for news. Learning is a separate opt-in.
 3. Read the selected prompt in full.
-4. For combined-daily, read both source protocols without their output sections. Load the registry, verification policy and daily guidance below. For news, check ./docs/source-contracts.md and the current upstream contract.
+4. For combined-daily, read both source protocols without their output sections. Load the registry, verification policy, selection review and daily guidance below. For news, check ./docs/source-contracts.md and the current upstream contract.
 5. Execute the task while preserving freshness, pagination, deduplication, and coverage rules.
 
 ## Important scope rule
@@ -33,6 +33,7 @@ AIHOT coverage grade A means the queried public pool/window was paginated to com
 ## Discovery and evaluation
 - ./sources/registry.yaml
 - ./policies/verification.zh-CN.md
+- ./policies/selection-review.zh-CN.md
 - ./evaluations/source-review.zh-CN.md
 - ./evaluations/replay.zh-CN.md
 

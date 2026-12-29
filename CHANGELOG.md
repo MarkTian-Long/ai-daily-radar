@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-29
+
+- Freeze the initial selection, reconsider rejected and merged material and check the evidence behind retained headlines. Keep research eligibility separate from news placement.
+- Separate late arrivals and uncertain availability from editorial omissions. Include a compact review result in the existing source observation and sample it at the weekly review.
+- Document the architecture and daily workflow. Add offline checks for count integrity and cutoff handling. Keep the source registry, output limits and schedules unchanged.
+
 ## 1.0.0 — 2026-12-29
 
 - Give the combined briefing one source registry and a verification policy. Check five curated supplements after collecting two primary inputs. Separate discovery from corroboration.
