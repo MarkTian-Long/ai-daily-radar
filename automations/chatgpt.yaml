@@ -11,6 +11,10 @@ automations:
       RRULE:FREQ=DAILY
       END:VEVENT
     prompt_file: prompts/combined-daily.zh-CN.md
+    prompt: >-
+      每轮固定 MarkTian-Long/ai-daily-radar 默认分支最新提交，按 AGENTS.md 和 manifest.yaml
+      读取 combined-daily 提示词和全部运行依赖，逐源核对后在本对话交付一份中文早报。
+      资料不全时仅报可核部分与缺口。全程只读，不写入、不发布、不改任务。
     blog_writes_require_explicit_user_confirmation: true
 
 optional_automations:

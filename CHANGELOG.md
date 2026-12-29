@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 — 2026-12-29
+
+- Give the combined briefing one source registry and a verification policy. Check five curated supplements after collecting two primary inputs. Separate discovery from corroboration.
+- Expand coverage to typically 10–20 events and up to three deeper analyses. Provide decision-ready P0 and P1 suggestions, retaining historical IDs and reserving RADAR for other discovery paths.
+- Add cross-domain replay cases, weekly sampling and a 30-day review with explicit missing-data limits. No storage service, crawler or autonomous writes.
+- Keep the existing morning schedule, optional standalone profiles and independent learning task.
+
 ## 0.3.0 — 2026-12-24
 
 - Default to one 08:10 briefing with independent source verification, at most three highlights and one optional research index (two P0 and three P1 at most).

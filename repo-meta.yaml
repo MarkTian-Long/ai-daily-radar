@@ -1,6 +1,6 @@
 name: ai-daily-radar
 visibility: public
-description: "One compact AI briefing with separate Follow Builders and AIHOT checks, an optional research index and an independent learning exercise."
+description: "One AI briefing with two primary feeds, curated supplements, evidence checks, source evaluation and an optional research index."
 homepage: ""
 topics:
   - ai

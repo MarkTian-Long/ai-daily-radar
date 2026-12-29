@@ -15,3 +15,7 @@ Official integration contract: https://aihot.news/agent
 AIHOT provides anonymous read-only Skill/MCP/RSS/REST access. Its public documentation explicitly notes that anonymous RSS/API access does not itself grant redistribution rights for third-party content, and public/commercial redistribution may require separate authorization.
 
 Accordingly, AI Daily Radar links to AIHOT and original sources but does not republish or archive their full content.
+
+## Curated publications
+
+[The registry](sources/registry.yaml) links to Latent Space AINews, Paradigm 3 Humans on AI, TLDR AI, TUJL and Pulsar. Their names, selection, summaries and linked works belong to their respective owners. Use publicly accessible editions for discovery, respect publisher access rules and link to underlying evidence. No newsletter archive is included here.

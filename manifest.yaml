@@ -1,9 +1,9 @@
 schema_version: 1
-release_version: 0.3.0
+release_version: 1.0.0
 project:
   name: ai-daily-radar
   language_default: zh-CN
-  purpose: "Reusable two-source AI intelligence digests with explicit freshness and coverage auditing."
+  purpose: "One AI briefing with two primary inputs, curated discovery sources and verifiable evidence."
   redistribution_policy: "Do not mirror upstream content; link to original/upstream sources."
 
 default_task: combined-daily
@@ -19,14 +19,25 @@ tasks:
     inputs:
       - follow-builders-daily
       - aihot-daily
+    registry: sources/registry.yaml
+    source_contracts: docs/source-contracts.md
+    verification: policies/verification.zh-CN.md
+    source_review: evaluations/source-review.zh-CN.md
+    replay: evaluations/replay.zh-CN.md
     output:
       language: zh-CN
       delivery: in-chat
-      max_characters_excluding_urls: 800
-      max_highlights: 3
+      typical_news: {min: 10, target: 15, max: 20}
+      typical_sections: {min: 4, max: 6}
+      starred_max: 3
+      deep_reads_max: 3
+      candidate_index_first_characters: 3000
+      candidate_prefixes: [FB, AIHOT, RADAR]
       candidates: {p0_max: 2, p1_max: 3, total_max: 5}
     guarantees:
       - independent_source_checks
+      - distinguish_discovery_from_independent_evidence
+      - partial_coverage_disclosure
       - one_delivery
       - advice_only
       - original_source_verification_for_critical_claims

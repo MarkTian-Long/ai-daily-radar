@@ -2,12 +2,13 @@
 
 [中文](README.md) · **English**
 
-AI Daily Radar is a reusable two-lane AI intelligence workflow for ChatGPT, Claude Code, Codex, and other web-enabled agents. It combines two complementary upstreams without mirroring their content:
+AI Daily Radar is a reusable AI intelligence workflow for ChatGPT, Claude Code, Codex, and other web-enabled agents. It checks two primary sources and uses curated newsletters for discovery:
 
 - **Follow Builders Daily** — high-signal updates from people building AI products, research, and infrastructure, plus tracked podcasts and official blogs.
 - **AIHOT Daily** — broader public AI-news coverage with explicit freshness checks, cursor-chain auditing, event-level deduplication, and coverage grades.
+- **Curated supplements** — AINews, Humans on AI, TLDR AI, TUJL and Pulsar. Follow each edition back to its original evidence. Repeated coverage does not constitute independent corroboration.
 
-The default briefing runs at **08:10 Asia/Shanghai**. It verifies each source independently and delivers one Chinese digest with a lead, up to three highlights, an optional research index and one coverage line. The usual length is 500–700 characters, capped at 800 excluding link destinations. Index up to two P0 and three P1 questions with one shared sequence. Research suggestions require user confirmation before any later write.
+The default briefing runs at **08:10 Asia/Shanghai**. Expect one Chinese digest with a lead, typically 10–20 items across 4–6 themes, up to three deeper analyses and explicit coverage limits. The optional research index supports two P0 and three P1 questions with a shared sequence. Each includes a recommendation, incremental value, limitations and evidence to seek. Research suggestions require user confirmation before any later write.
 
 An independent learning exercise at 08:30 is optional. Keep the old single-source schedules disabled when using the combined report. Repository examples do not change live schedules.
 
@@ -23,7 +24,7 @@ For an AI agent:
 
 Task mapping:
 
-- `combined-daily` (default) → `prompts/combined-daily.zh-CN.md` plus the two source protocols
+- `combined-daily` (default) → `prompts/combined-daily.zh-CN.md` plus both primary protocols, registry, verification policy and daily observation guidance
 - `daily-learning` (opt-in, independent) → `prompts/daily-learning.zh-CN.md`
 
 Standalone alternatives:
@@ -50,6 +51,9 @@ For AIHOT, grade **A** means the queried public pool/window was paginated to com
 - `SKILL.md` — Agent Skills-style router
 - `manifest.yaml` — machine-readable tasks and defaults
 - `prompts/` — reusable task prompts
+- `sources/registry.yaml` — discovery endpoints and edition checks
+- `policies/verification.zh-CN.md` — evidence, deduplication and missed stories
+- `evaluations/` — replay cases, weekly sampling and a first review after 30 days
 - `automations/chatgpt.yaml` — reference scheduler configuration
 - `docs/` — architecture, quick start, source contracts, and origin notes
 - `THIRD_PARTY.md` — upstream and redistribution boundaries

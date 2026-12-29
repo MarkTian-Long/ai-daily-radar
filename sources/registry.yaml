@@ -1,0 +1,39 @@
+# 只存入口与查阅方法。刊期、时间和链接以本轮实际可见内容为准。
+schema_version: 1
+primary:
+  - id: FB
+    name: Follow Builders
+    url: https://github.com/zarazhangrui/follow-builders
+    protocol: prompts/follow-builders-daily.zh-CN.md
+    check: 分别检查原创帖子、播客、官方博客的生成时间与有效内容。
+  - id: AIHOT
+    name: AIHOT
+    url: https://aihot.news/agent
+    protocol: prompts/aihot-daily.zh-CN.md
+    check: 滚动公开池、热点、日切日报分别检查，重要事件展开详情和原件。
+supplementary:
+  - id: AINews
+    name: Latent Space AINews
+    url: https://latent.space/news/
+    focus: 开发者社区、研究讨论和容易漏掉的次要标题
+    check: 从归档进入新刊，扫正文各小节及原始链接，标题可能指向无关事件。
+  - id: Humans
+    name: Paradigm 3 Humans on AI
+    url: https://p3humansonai.substack.com/archive
+    focus: 模型评估、治理、组织影响和反方意见
+    check: 按期号及实际页面日期查新，非日刊。标题日期可能不同，区分事实引用与作者观点。
+  - id: TLDR
+    name: TLDR AI
+    url: https://tldr.tech/ai/archives
+    focus: 产品发布、研究和行业变化的短讯
+    check: 查 AI 专刊各栏及跳转原文，排除广告。区分 TLDR Tech 等其他频道。
+  - id: TUJL
+    name: TUJL
+    url: https://tujl.com/
+    focus: 中英双语产品变动、版本说明、新闻与原件的日期差
+    check: 按刊号查已出期次。选材截止、原件时间、实际出刊分开。早报之后才出的留到下一轮。
+  - id: Pulsar
+    name: Pulsar AI Daily
+    url: https://sou350121.github.io/pulsar-web/ai-daily/
+    focus: 智能体应用、工具、工程落地和评测
+    check: 按日进入网页各节，核实刊期。定时说明、RSS 摘要与自动评级都不能证明当期正文已读。
